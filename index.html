@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political economy final study guide</title>
+<meta name="claude:search" content="An interactive study classroom for a political economy final comparing how the US and EU handled the 2008 financial crisis and the 2020 pandemic recession, plus EU basics, key terms and ideologies. Each topic is its own page with tabs: a multi-part full lesson with check-yourself questions, a summary with key sentences highlighted to copy into notes, an exam outline, chart readings, memory hooks, flashcards, a quiz and a notebook. Gamified with XP levels, badges, a lightning round and a policy-sorting game, and it opens on a colour-coded crisis timeline with progress rings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171b,#ecebe8);--soft:light-dark(#5c5f66,#a3a6ad);--line:light-dark(#e2e2e5,#2c2e34);--panel:light-dark(#f5f5f6,#1b1c20);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80);--c:#16171b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;padding-bottom:8px}
+.top h1{font-size:clamp(30px,4.4vw,46px);margin:0}.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.prog{display:flex;align-items:center;gap:12px}.prog b{font-size:28px;font-variant-numeric:tabular-nums}
+.bar{width:140px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .4s}
+.xp{display:flex;align-items:center;gap:10px;border:2px solid var(--ink);border-radius:999px;padding:6px 14px 6px 6px;background:var(--bg);min-height:48px}
+.xp .lv{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.xp small{display:block;color:var(--soft);font-size:12px;line-height:1.2}.xp .bar{width:90px;height:6px;margin-top:3px}
+</style>
+<header class="band wrap top">
+  <div>
+    <h1>Political Economy Classroom</h1>
+    <p>Four crises, two exam questions: how the US and the EU handled 2008 and 2020. Pick a topic on the timeline, work through the full lesson, then play to lock it in.</p>
+  </div>
+  <div class="stats">
+    <div class="prog" aria-label="Course mastery"><b id="pct">0%</b><div><div class="bar"><i id="pbar"></i></div><small style="color:var(--soft)">course mastery</small></div></div>
+    <button class="xp" data-go="badges" aria-label="Your level and badges"><span class="lv" id="xpLv">1</span><span><b id="xpTitle">Intern</b><small id="xpNum">0 XP</small><span class="bar"><i id="xpBar"></i></span></span></button>
+  </div>
+</header>
+
+<style>
+.tl{background:var(--panel);border-block:1px solid var(--line)}
+.axis{position:relative;height:230px;margin:0 auto;max-width:1180px}
+.axis .rule{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);border-radius:2px}
+.axis .shade{position:absolute;top:calc(50% - 14px);height:28px;border-radius:6px;opacity:.13}
+.tick{position:absolute;top:calc(50% + 10px);font-size:13px;color:var(--soft);transform:translateX(-50%)}
+.node{position:absolute;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:0;padding:0;background:conic-gradient(var(--nc) calc(var(--m)*1%),var(--line) 0);display:grid;place-items:center;transition:transform .2s}
+.node::after{content:"";width:30px;height:30px;border-radius:50%;background:var(--nc);box-shadow:inset 0 0 0 4px var(--bg)}
+.node.up{top:calc(50% - 34px)}.node.dn{top:calc(50% + 34px)}
+.node:hover,.node.on{transform:translate(-50%,-50%) scale(1.15)}
+.lab{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2;pointer-events:none}
+.lab.up{bottom:calc(50% + 62px)}.lab.dn{top:calc(50% + 62px)}
+.lab b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-size:18px}.lab span{font-size:13px;color:var(--soft)}
+.reads{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:4px 0 16px}
+.chip{border:2px solid var(--nc,var(--ink));background:var(--bg);border-radius:999px;padding:8px 16px;font-weight:600;min-height:44px}.chip.on{background:var(--nc);color:#fff}
+@media(max-width:600px){.lab b{font-size:15px}.lab span{display:none}.axis{height:210px}}
+</style>
+<section class="tl band" aria-label="Crisis timeline">
+  <div class="axis" id="axis"><div class="rule"></div></div>
+  <div class="reads" id="reads"></div>
+</section>
+
+<style>
+.modes{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.mode{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px}.mode.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-top:20px}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;margin-bottom:16px}
+.word{grid-row:span 2;font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(32px,5.5vw,54px);color:var(--c);line-height:1}
+.head h2{font-size:clamp(24px,3.2vw,34px);margin:0}.head p{margin:0;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px;border-bottom:1px solid var(--line)}
+.tab{border:0;border-bottom:3px solid transparent;background:none;padding:10px 12px;font-weight:600;color:var(--soft);min-height:44px}.tab.on{color:var(--ink);border-color:var(--c)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;padding:0;list-style:none;margin:0}
+.ideas li{background:var(--panel);border-radius:12px;padding:16px 18px;border-left:5px solid var(--c)}.ideas b{display:block;margin-bottom:4px}
+strong{font-weight:700;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) 30%,transparent) 0)}
+.lede{font-size:18px;max-width:70ch;margin:0 0 18px}.ctx{color:var(--soft);max-width:70ch;margin:-8px 0 18px}
+.nb{float:right;margin:-4px -6px 6px 10px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;min-height:34px}.nb:hover{border-color:var(--c)}
+.hint{background:var(--panel);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:15px}
+.hint .btn{min-height:34px;padding:2px 10px;border-width:1px;font-size:14px;margin-left:4px}
+textarea{display:block;width:100%;min-height:300px;font:16px/1.6 Inter,sans-serif;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--c)}
+.nbk h3{margin:24px 0 8px;font-size:22px}.saved{font:400 13px Inter,sans-serif;color:var(--soft);margin-left:8px}
+.les{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+.toc{display:grid;gap:4px;position:sticky;top:12px}
+.tp{display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.35;color:var(--soft);min-height:40px}
+.tp span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1.5px solid var(--line);color:var(--ink)}
+.tp.on{background:var(--panel);color:var(--ink);font-weight:600}.tp.on span{background:var(--c);border-color:var(--c);color:#fff}
+.read{max-width:72ch}.read h3{font-size:clamp(24px,3vw,32px);margin:6px 0 14px}.read p{font-size:17px;line-height:1.72;margin:0 0 16px}
+.chk{border:2px solid var(--c);border-radius:12px;padding:14px 18px;margin:22px 0 8px}.chk p{margin:6px 0!important;font-size:16px!important}.chk .tiny{font-size:14px!important;color:var(--soft)}
+.chk summary{cursor:pointer;font-weight:600;color:var(--c);padding:6px 0;min-height:32px}
+.row.nav{justify-content:space-between}.btn:disabled{opacity:.35;cursor:default}
+.spk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;padding:8px 10px;border-radius:12px;background:var(--panel)}
+.spk .btn{display:inline-flex;align-items:center;gap:8px;border-width:1.5px}.spk .btn svg{width:18px;height:18px;flex:none}
+.spk label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
+.spk select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px;max-width:200px}
+.speaking{background:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent);border-radius:4px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.out section{background:var(--panel);border-radius:12px;padding:16px 18px;border-top:4px solid var(--c)}.out section.wide{grid-column:1/-1}
+.out h3{font-size:19px;margin:0 0 8px}.out ul{margin:0;padding-left:18px}.out li{margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.two h4{margin:0 0 6px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px}
+figure{margin:0;background:var(--panel);border-radius:12px;overflow:hidden}figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:14px 18px}figcaption h3{font-size:19px;margin:0 0 6px}figcaption textarea{min-height:90px;margin-top:8px}
+@media(max-width:760px){.les{grid-template-columns:minmax(0,1fr);gap:12px}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.tp{flex:none;max-width:200px}.row.nav{justify-content:center}}
+</style>
+<section class="band wrap">
+  <nav class="modes" id="modes" aria-label="Study modes">
+    <button class="mode" data-m="home">Start here</button>
+    <button class="mode" data-m="lightning">Lightning round</button>
+    <button class="mode" data-m="sort">Sort the policy</button>
+    <button class="mode" data-m="exam">Exam simulator</button>
+    <button class="mode" data-m="compare">Compare cases</button>
+    <button class="mode" data-m="notebook">My notebook</button>
+    <button class="mode" data-m="badges">Badges</button>
+  </nav>
+  <main id="main" aria-live="polite"></main>
+</section>
+
+<style>
+.card{max-width:660px;margin:0 auto;min-height:260px;border-radius:18px;border:2px solid var(--c);background:var(--bg);display:grid;place-items:center;text-align:center;padding:28px;width:100%}
+.card .q{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(20px,2.6vw,26px);line-height:1.3}.card .a{font-size:17px;max-width:54ch}
+.card small{display:block;color:var(--soft);margin-top:14px;font-size:13px}.card.flip{background:var(--c);color:#fff}.card.flip small{color:#fff;opacity:.8}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{border:2px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 18px;font-weight:600;min-height:44px}
+.btn.fill{background:var(--ink);color:var(--bg)}.btn.c{border-color:var(--c);background:var(--c);color:#fff}
+.meta{text-align:center;color:var(--soft);font-size:14px;margin-top:10px}
+.qz{max-width:740px;margin:0 auto}.qz h3{font-size:clamp(20px,2.4vw,24px);margin:0 0 14px;line-height:1.3}
+.opts{display:grid;gap:8px}.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--c)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--panel)}.why b.ok{color:var(--ok)}.why b.no{color:var(--bad)}
+.pill{display:inline-block;font-size:13px;color:var(--soft);margin-bottom:8px}
+.done{text-align:center;max-width:560px;margin:0 auto}.done .big{font-size:64px;font-family:"Libre Caslon Text",Georgia,serif;line-height:1}
+.hud{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px}.hud div{background:var(--panel);border-radius:10px;padding:8px 16px;min-width:100px;text-align:center}
+.hud b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.hud span{font-size:12px;color:var(--soft)}
+.combo b{color:var(--bad)}.hot{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.bucket{background:var(--bg);border:2.5px solid var(--bc);border-radius:12px;padding:16px 10px;font-weight:700;font-size:19px;min-height:64px;font-family:"Libre Caslon Text",Georgia,serif}
+.bucket.right{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border-color:var(--ok)}.bucket.wrong{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-color:var(--bad)}
+.sortcard{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px;font-size:clamp(17px,2vw,20px);font-weight:600;min-height:110px;display:flex;align-items:center}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.bdg{border:2px dashed var(--line);border-radius:12px;padding:16px;opacity:.55}.bdg.got{opacity:1;border:2px solid var(--ink);background:var(--panel)}
+.bdg .m{width:44px;height:44px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;color:#fff;margin-bottom:8px;font-family:"Libre Caslon Text",Georgia,serif}.bdg.got .m{background:var(--ink);color:var(--bg)}
+.story{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.story li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;align-items:center;border-radius:12px;padding:12px 16px;background:var(--panel);border-left:6px solid var(--nc)}
+.story .w{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;color:var(--nc)}.story p{margin:0}.story b{font-family:"Libre Caslon Text",Georgia,serif}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px}.tips div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmp{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--soft)}
+td:first-child{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700}
+.exq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}.exq>div{background:var(--panel);border-radius:12px;padding:16px 18px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}.ck input{width:20px;height:20px;margin-top:2px;flex:none}
+.timer{font-size:clamp(38px,6vw,56px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;font-family:"Libre Caslon Text",Georgia,serif;text-align:center}
+.toast{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.toast div{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:pop .3s}.toast div.big{background:var(--c);color:#fff;border-radius:12px}
+@keyframes pop{from{transform:translateY(12px) scale(.9);opacity:0}}
+@media(max-width:600px){.story li{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--soft);font-family:Inter,sans-serif;font-weight:500}}
+footer{color:var(--soft);font-size:13px;padding-bottom:40px}
+</style>
+<div class="toast" id="toast" aria-live="polite"></div>
+<footer class="band wrap" id="foot">Figures come from your recitation charts and public sources (Fed, ECB, European Commission and Council, BLS, Eurostat). Check numbers against your lecture notes before you cite them. <span id="syncNote">Connecting to your saved notes…</span></footer>
+
+<script src="data.js"></script>
+<script src="lessons.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q);const main=$("#main");
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=x=>x.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const plain=x=>x.replace(/\*\*/g,"");
+const bolds=x=>(x.match(/\*\*(.+?)\*\*/g)||[]).map(k=>k.slice(2,-2));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const TP=id=>TOPICS.find(t=>t.id===id);const lab={us08:"US 2008",eu08:"EU 2008",us20:"US 2020",eu20:"EU 2020"};
+
+/* ---------- extra content built from data ---------- */
+const CATS=["Macro basics","Fiscal","Monetary","Finance","Eurozone"];
+LESSONS.terms=CATS.map(c=>{const g=GL.filter(x=>x[1]===c),k=g[Math.floor(g.length/2)];return{h:c==="Macro basics"?"Macro basics: the economy's vital signs":c+" terms",p:g.map(x=>`**${x[0]}: ${x[2]}** Example: ${x[3]}`),q:["Define '"+k[0]+"' and give an example from one of the four cases.",k[2]+" Example: "+k[3]]}});
+SUMS.terms=GL.map(x=>[x[0],`**${x[2]}** <span style="color:var(--soft)">${x[3]}</span>`]);
+SUMS.lens=LENS.map(l=>[l.n,`<span style="color:var(--soft)">${l.who}.</span> **${l.b}** In the cases: ${l.u}`]);
+SUMS.eu=[["EEC","**Treaty of Rome signed 1957, began 1958** (negotiated 1956). **Six founders; a customs union and common market**, plus the Common Agricultural Policy."],["EU","**Born 1993 with the Maastricht Treaty**, which set the path to the euro."],["Euro","**Launched 1999 in 11 countries** (cash 2002); **21 members since Bulgaria joined in 2026**."],["Three circles","**EU 27 ≠ eurozone 21 ≠ Schengen 29.** Schengen includes non-EU Norway and Switzerland and excludes Ireland and Cyprus."],["2 / 3 / 60","**3% maximum deficit, 60% maximum debt (as shares of GDP); 2% ECB inflation target.** Enforced by the Stability and Growth Pact; **suspended in 2020; reformed in 2024**."],["Can't print money","**Only the 21 euro countries gave up their own money.** They **can't devalue or backstop their debt**, so markets could panic about them (De Grauwe)."],["No fiscal union","**US states also can't print money, but Washington sends them transfers automatically. The EU budget is only about 1% of GNI.**"],["EU revenue","**Mostly GNI-based contributions (about 65%); VAT about 16%, customs about 14%, plastics about 5%.**"],["Institutions","**Commission proposes and enforces; Council (ministers) and European Council (leaders) decide; Parliament is elected; ECB is independent.**"],["ECB vs. Fed","**ECB: price stability only. Fed: dual mandate (jobs + prices).**"]];
+const EUC=[["When did the EEC start, and what was it?","Treaty of Rome signed 1957, began 1958. Six founders. A customs union and common market, plus the Common Agricultural Policy."],["When did the EU form?","1993, when the Maastricht Treaty took effect."],["When did the euro start?","1999 in 11 countries (cash 2002). 21 members since 2026."],["EU vs. eurozone vs. Schengen?","27 / 21 / 29. Schengen includes non-EU Norway, Iceland, Switzerland, Liechtenstein; excludes Ireland and Cyprus."],["What are the 2 / 3 / 60 rules?","Deficit ≤ 3% of GDP, debt ≤ 60% of GDP, ECB inflation target 2%."],["Which EU states can't print their own money, and why does it matter?","The 21 euro countries. They can't devalue or backstop their debt, so markets can panic about default."],["Where does EU money come from?","GNI-based contributions (~65%), VAT (~16%), customs (~14%), plastics (~5%). The budget is ~1% of GNI."],["ECB mandate vs. Fed mandate?","ECB: price stability only. Fed: maximum employment and stable prices."]];
+const CARDS={};
+for(const k of ORD){const c=C[k];CARDS[k]=[["What caused the crisis?",c.origin.slice(0,3).join(" · ")],["Name the key policies adopted.",c.adopted.map(x=>x[0]+": "+x[1].split(/[:;(]/)[0]).join(" · ")],["What was NOT adopted?",c.not.slice(0,3).join(" · ")],["Strongest argument FOR the response?",c.pro[0]],["Strongest argument AGAINST?",c.con[0]],["Which ideology drove it?",c.ideo],["Short-term effects?",c.short.join(" · ")],["Long-term effects?",c.long.join(" · ")]]}
+CARDS.eu=EUC;CARDS.terms=GL.map(g=>["Define: "+g[0],g[2]+" Example: "+g[3]]);CARDS.lens=LENS.map(l=>["What does the "+l.n+" lens say?",l.b+" In the cases: "+l.u]);
+TQUIZ.terms=[];
+
+/* ---------- state, XP, badges ---------- */
+const LV=[[0,"Intern"],[50,"Research assistant"],[150,"Analyst"],[300,"Economist"],[500,"Senior economist"],[800,"Central banker"],[1200,"Finance minister"],[1800,"Nobel laureate"]];
+const BD=[["first","First blood","Get your first quiz answer right"],["lesson","Lesson learned","Finish every part of one full lesson"],["allless","Professor","Finish every full lesson"],["combo5","Whatever it takes","Reach a ×5 combo in the lightning round"],["lr150","Hawk eye","Score 150+ in one lightning round"],["sort5","On a roll","Sort 5 policies in a row correctly"],["sort10","Perfect sort","Sort 10 out of 10"],["notes4","Note taker","Write notes on all four cases"],["quiz","Quiz ace","Get a perfect score on any topic quiz"],["cards","Card shark","Mark 20 flashcards as known"],["exam","Exam drill","Tick every requirement on both drawn exam questions"],["lvl4","Economist","Reach level 4"],["lvl8","Nobel laureate","Reach the top level"]];
+let ST=Object.assign({xp:0,lrBest:0,soBest:0,badges:[],noted:[],m:{},u:0},LS.get("pe-st",{}));if(!ST.m)ST.m={};
+let NOTES=LS.get("pe-notes",{});
+const ms=id=>ST.m[id]||(ST.m[id]={read:[],known:[],best:0});
+function mastery(id){const s=ms(id),L=(LESSONS[id]||[]).length||1,N=(CARDS[id]||[]).length||1;return Math.round(30*Math.min(1,s.read.length/L)+30*Math.min(1,s.known.length/N)+40*(s.best||0))}
+function toast(t,big){const d=document.createElement("div");d.textContent=t;if(big)d.className="big";$("#toast").appendChild(d);setTimeout(()=>d.remove(),big?3200:1400)}
+const lvl=x=>{let i=0;while(i<LV.length-1&&x>=LV[i+1][0])i++;return i};
+function drawXP(){const i=lvl(ST.xp),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a;$("#xpLv").textContent=i+1;$("#xpTitle").textContent=LV[i][1];$("#xpNum").textContent=ST.xp+" XP"+(LV[i+1]?" · "+(b-ST.xp)+" to next level":"");$("#xpBar").style.width=(b>a?100*(ST.xp-a)/(b-a):100)+"%"}
+function saveST(){ST.u=Date.now();LS.put("pe-st",ST);queue("_progress")}
+function addXP(n,quiet){if(!n)return;const b=lvl(ST.xp);ST.xp+=n;const a=lvl(ST.xp);if(!quiet)toast("+"+n+" XP");if(a>b){toast("Level up! You're now: "+LV[a][1],1);if(a>=3)badge("lvl4");if(a>=7)badge("lvl8")}drawXP();saveST()}
+function badge(id){if(ST.badges.includes(id))return;ST.badges.push(id);const b=BD.find(x=>x[0]===id);toast("Badge unlocked: "+b[1],1);addXP(25,true)}
+
+/* ---------- notes (saved to account via db, plus this browser) ---------- */
+const NK=id=>id==="lens"?"ideo":ORD.includes(id)?"case-"+id:"t-"+id;
+function noteLabel(k){if(k==="general")return"General notes";if(k==="quotes")return"Quotations to use";if(k==="ideo")return"Ideologies";if(k.startsWith("case-"))return lab[k.slice(5)];if(k.startsWith("t-"))return TP(k.slice(2)).name;if(k.startsWith("chart-"))return"Chart: "+CH[+k.slice(6)].t;return k}
+const ALLK=()=>["general","quotes",...TOPICS.map(t=>NK(t.id)),...CH.map((_,i)=>"chart-"+i)];
+function setNote(k,v){NOTES[k]={t:v,u:Date.now()};LS.put("pe-notes",NOTES);
+ if(v.trim().length>=20&&!ST.noted.includes(k)){ST.noted.push(k);addXP(15)}
+ if(ORD.every(c=>ST.noted.includes("case-"+c)))badge("notes4");stamp(k,dbRef&&loaded?"Saving…":"Saved in this browser");queue(k)}
+function addNote(k,line){const cur=(NOTES[k]||{}).t||"";setNote(k,(cur?cur.replace(/\s*$/,"")+"\n":"")+line)}
+function stamp(k,txt){document.querySelectorAll(`.saved[data-for="${k}"]`).forEach(s=>s.textContent=txt)}
+const nt=k=>esc((NOTES[k]||{}).t||"");
+let dbRef=null,uid=null,loaded=false;const pend=new Set();let flushT=null;
+function queue(k){pend.add(k);if(!loaded||!dbRef)return;clearTimeout(flushT);flushT=setTimeout(flush,800)}
+async function flush(){if(!dbRef||!loaded)return;const ks=[...pend];pend.clear();
+ for(const k of ks){try{const path="data/users/"+uid+"/"+(k==="_progress"?"progress":"n-"+k);
+  if(k==="_progress")await dbRef.doc(path).set({k,xp:ST.xp,lrBest:ST.lrBest,soBest:ST.soBest,badges:ST.badges,noted:ST.noted,m:ST.m,u:ST.u});
+  else{await dbRef.doc(path).set({k,t:NOTES[k].t,u:NOTES[k].u});stamp(k,"Saved to your account")}}catch(e){pend.add(k);stamp(k,"Saved in this browser")}}}
+document.addEventListener("input",e=>{const a=e.target;if(a.tagName==="TEXTAREA"&&a.dataset.key){setNote(a.dataset.key,a.value)}});
+(async()=>{const say=t=>$("#syncNote").textContent=t;
+ const to=setTimeout(()=>{if(!loaded)say("Notes are saving in this browser only for now.")},10000);
+ try{if(!window.claude||!window.claude.use){clearTimeout(to);say("Notes save in this browser.");return}
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(!db||!user){clearTimeout(to);say("Notes save in this browser. Sign in to Claude to keep them across devices.");return}
+  uid=await user.id();dbRef=db;const snap=await db.collection("data/users/"+uid).get();clearTimeout(to);
+  const ks=new Set();
+  for(const d of snap.docs){const v=d.data();if(!v||!v.k)continue;ks.add(v.k);
+   if(v.k==="_progress"){ST.xp=Math.max(ST.xp,v.xp||0);ST.lrBest=Math.max(ST.lrBest,v.lrBest||0);ST.soBest=Math.max(ST.soBest,v.soBest||0);
+    ST.badges=[...new Set([...ST.badges,...(v.badges||[])])];ST.noted=[...new Set([...ST.noted,...(v.noted||[])])];
+    for(const [id,r] of Object.entries(v.m||{})){const s=ms(id);s.read=[...new Set([...s.read,...(r.read||[])])];s.known=[...new Set([...s.known,...(r.known||[])])];s.best=Math.max(s.best||0,r.best||0)}
+    pend.add("_progress")}
+   else{const l=NOTES[v.k];if(!l||(v.u||0)>=(l.u||0))NOTES[v.k]={t:v.t||"",u:v.u||0};else pend.add(v.k)}}
+  for(const k of Object.keys(NOTES))if(!ks.has(k)&&(NOTES[k].t||"").trim())pend.add(k);
+  if(!ks.has("_progress"))pend.add("_progress");
+  LS.put("pe-st",ST);LS.put("pe-notes",NOTES);loaded=true;drawXP();drawTimeline();
+  if(!document.activeElement||document.activeElement.tagName!=="TEXTAREA")route();
+  say("Your notes and progress save to your Claude account, so they follow you to any device.");if(pend.size)flush();
+ }catch(e){clearTimeout(to);say("Notes are saving in this browser only for now.")}})();
+
+/* ---------- timeline ---------- */
+let cur=null,tab="lesson",pi=0,ci=0,flip=false,qi=0,qs=[],score=0,answered=false;
+function drawTimeline(){
+ const ax=$("#axis"),x=y=>((y-2005)/(2025-2005))*100;
+ let h='<div class="rule"></div>';
+ h+=`<div class="shade" style="left:${x(2007.9)}%;width:${x(2013.5)-x(2007.9)}%;background:#c0392b"></div><div class="shade" style="left:${x(2020)}%;width:${x(2022.8)-x(2020)}%;background:#1d7a46"></div>`;
+ for(let y=2006;y<=2024;y+=2)h+=`<span class="tick" style="left:${x(y)}%">${y}</span>`;
+ TOPICS.filter(t=>t.yr).forEach(t=>{const p=x(t.yr),side=t.id.startsWith("us")?"up":"dn";
+  h+=`<button class="node ${side}${cur===t.id?" on":""}" style="left:${p}%;--nc:${t.c};--m:${mastery(t.id)}" data-go="${t.id}" aria-label="${t.name}, ${mastery(t.id)}% mastered"></button><div class="lab ${side}" style="left:${p}%"><b>${t.name}</b><span>${t.w} · ${mastery(t.id)}%</span></div>`});
+ ax.innerHTML=h;
+ $("#reads").innerHTML=TOPICS.filter(t=>!t.yr).map(t=>`<button class="chip${cur===t.id?" on":""}" style="--nc:${t.c}" data-go="${t.id}">${t.name} · ${mastery(t.id)}%</button>`).join("");
+ const tot=Math.round(TOPICS.reduce((a,t)=>a+mastery(t.id),0)/TOPICS.length);$("#pct").textContent=tot+"%";$("#pbar").style.width=tot+"%";
+}
+function setMode(m){document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
+function plainPage(m){stopTalk();cur=null;setMode(m);document.documentElement.style.setProperty("--c","#16171b")}
+
+function home(){plainPage("home");
+ main.innerHTML=`<p class="lede">The final asks <b>two of four questions</b>: how the <b>US</b> and the <b>EU</b> handled <b>2008</b> and <b>2020</b>. Every answer must cover <strong>origin, responses, short- and long-term effects, policies adopted and not adopted, the arguments on each side, the ideologies behind them, and every chart and quotation given</strong>. Each topic below has a full lesson built around exactly that.</p>
+ <ol class="story">${TOPICS.map(t=>`<li style="--nc:${t.c}"><span class="w">${t.w}</span><p><b>${t.full}:</b> ${t.line}</p><button class="btn" data-go="${t.id}">${mastery(t.id)?"Continue":"Start"} · ${mastery(t.id)}%</button></li>`).join("")}</ol>
+ <div class="tips"><div><b>How to study a topic</b><br>Full lesson → Summary (copy the highlighted lines) → Exam outline → Charts → Flashcards → Quiz.</div><div><b>How mastery works</b><br>30% lesson parts finished, 30% flashcards marked “Got it,” 40% best quiz score.</div><div><b>Earn XP</b><br>Lessons, quizzes, flashcards, notes and the games all earn XP. Level up from Intern to Nobel laureate.</div></div>`}
+
+/* ---------- topic pages ---------- */
+function lesson(id){
+ stopTalk();const t=TP(id);if(!t)return home();cur=id;setMode("");document.documentElement.style.setProperty("--c",t.c);
+ const isCase=ORD.includes(id);
+ const tabs=[["lesson","Full lesson"],["learn","Summary"],...(isCase?[["outline","Exam outline"],["charts","Charts"]]:[]),["remember","Remember"],["cards","Flashcards"],["quiz","Quiz"],["notes","My notes"]];
+ let body="";const K=NK(id);
+ if(tab==="lesson"){const L=LESSONS[id],r=ms(id).read,P=L[pi];
+  body=`<div class="les"><nav class="toc" aria-label="Lesson parts">${L.map((x,j)=>`<button class="tp${j===pi?" on":""}" data-part="${j}"><span>${r.includes(j)?"✓":j+1}</span>${x.h}</button>`).join("")}</nav>
+  <article class="read"><span class="pill">Part ${pi+1} of ${L.length} · ${r.length} of ${L.length} done · <strong>highlighted = copy into your notes</strong></span>${spkBar()}<h3 data-say>${P.h}</h3>${P.p.map(x=>`<p data-say>${md(x)}</p>`).join("")}
+  <div class="chk"><b>Check yourself</b><p data-say>Check yourself. ${P.q[0]}</p><p class="tiny">Answer out loud or in your notes first, then compare.</p><details><summary>Show a model answer</summary><p>${P.q[1]}</p></details></div>
+  <div class="row nav"><button class="btn" data-part="${pi-1}"${pi?"":" disabled"}>Previous</button><button class="btn" data-pnote="1">+ Key sentences to notes</button><button class="btn c" data-next="1">${pi+1<L.length?"Done, next part":"Finish lesson"}</button></div></article></div>`}
+ if(tab==="learn"){const S=SUMS[id];body=`<p class="hint"><strong>Highlighted text is what to copy into your notes.</strong> Tap “+ Note” to add one point, or <button class="btn" data-addall="1">add all ${S.length} key points</button></p>${spkBar()}<ol class="ideas">${S.map((i,j)=>`<li data-say><button class="nb" data-note="${j}" aria-label="Add ${esc(i[0])} to notes">+ Note</button><b>${i[0]}</b>${md(i[1])}</li>`).join("")}</ol><div class="row"><button class="btn c" data-tab="${isCase?"outline":"remember"}">Next: ${isCase?"exam outline":"memory hooks"}</button></div>`}
+ if(tab==="outline"){const c=C[id],ul=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  body=`<p class="hint">This follows the exam prompt point by point. Use it as the skeleton of your answer.</p><div class="out">
+  <section><h3>1. Origin</h3>${ul(c.origin)}</section><section><h3>2. Policies adopted</h3>${ul(c.adopted.map(x=>`<span class="tag">${x[0]}</span>${x[1]}`))}</section>
+  <section><h3>3. Policies not adopted</h3>${ul(c.not)}</section><section class="wide"><h3>4. Arguments and counter-arguments</h3><div class="two"><div><h4 style="color:var(--ok)">For the response</h4>${ul(c.pro)}</div><div><h4 style="color:var(--bad)">Against</h4>${ul(c.con)}</div></div></section>
+  <section><h3>5. Ideology and goals</h3><p style="margin:0">${c.ideo}</p></section><section><h3>6. Short-term effects</h3>${ul(c.short)}</section><section><h3>7. Long-term effects</h3>${ul(c.long)}</section>
+  <section class="wide"><h3>8. Charts: one line each</h3>${ul(CH.map(h=>`<b>${h.t}:</b> ${h.r[id]}`))}</section></div>`}
+ if(tab==="charts")body=`<p class="hint">The prompt says to <strong>reference and interpret every chart</strong>. Here's what each one says about ${t.name}. Write your own reading under each chart.</p><div class="charts">${CH.map((h,i)=>`<figure><img src="${h.img}" alt="${esc(h.t)}" loading="lazy"><figcaption><h3>${h.t}</h3><p class="ctx" style="margin:0 0 8px">${h.what}</p><p style="margin:0"><strong>${h.r[id]}</strong></p><label class="pill" style="margin:10px 0 0" for="ch${i}">My notes on this chart <span class="saved" data-for="chart-${i}"></span></label><textarea id="ch${i}" data-key="chart-${i}" placeholder="How would you use this chart in your answer?">${nt("chart-"+i)}</textarea></figcaption></figure>`).join("")}</div>`;
+ if(tab==="remember")body=`${spkBar()}<ul class="ideas">${HOOKS[id].map(i=>`<li data-say><b>${i[0]}</b>${i[1]}</li>`).join("")}</ul><div class="row"><button class="btn c" data-tab="cards">Next: flashcards</button></div>`;
+ if(tab==="cards"){const D=CARDS[id],c=D[ci%D.length],k=ms(id).known;
+  body=`<button class="card${flip?" flip":""}" id="fc" aria-label="Flip card">${flip?`<span class="a">${c[1]}<small>Did you get it?</small></span>`:`<span class="q">${c[0]}<small>Tap to reveal the answer</small></span>`}</button>
+  <div class="row"><button class="btn" data-card="again">Again</button><button class="btn c" data-card="got">Got it</button></div>
+  <p class="meta">Card ${ci%D.length+1} of ${D.length} · ${k.length} known${k.length?` · <button class="btn" style="min-height:0;padding:2px 8px;border-width:1px" data-card="reset">reset</button>`:""}</p>`}
+ if(tab==="quiz")body=quizView();
+ if(tab==="notes")body=`<p class="hint">Your ${t.name} notes save automatically as you type. Lines you add with “+ Note” land here too. Writing points in your own words is the best way to remember them.</p><label class="pill" for="nt">My ${t.name} notes <span class="saved" data-for="${K}"></span></label><textarea id="nt" data-key="${K}" placeholder="Type here, or add the highlighted key points from the Summary tab.">${nt(K)}</textarea><div class="row"><button class="btn c" data-copy="${K}">Copy notes</button><button class="btn" data-go="notebook">Open full notebook</button></div>`;
+ main.innerHTML=`<div class="head"><span class="word">${t.w}</span><h2>${t.full}</h2><p>${t.line}</p></div><nav class="tabs">${tabs.map(b=>`<button class="tab${tab===b[0]?" on":""}" data-tab="${b[0]}">${b[1]}</button>`).join("")}</nav>${body}`;
+}
+function topicQuiz(id){if(id==="terms")return shuf(GL).slice(0,8).map(g=>{const o=shuf([g,...shuf(GL.filter(x=>x!==g)).slice(0,3)]);return["Which term matches: “"+g[2]+"”",o.map(x=>x[0]),o.indexOf(g),g[0]+". Example: "+g[3]]});return shuf(TQUIZ[id])}
+function startQuiz(list){qs=list;qi=0;score=0;answered=false}
+function quizView(){
+ if(qi>=qs.length){const pct=qs.length?score/qs.length:0;if(cur&&!qs.mixed){const s=ms(cur);if(pct>(s.best||0)){s.best=pct;saveST()}if(pct===1)badge("quiz")}
+  return `<div class="done"><div class="big">${score}/${qs.length}</div><p>${pct===1?"Perfect. You know this cold.":pct>=.7?"Strong. Review the ones you missed, then try the flashcards.":"Worth another pass through the lesson, then retry."}</p><div class="row"><button class="btn c" data-q="again">Try again</button></div></div>`}
+ const q=qs[qi];return `<div class="qz"><span class="pill">${q.who?q.who+" · ":""}Question ${qi+1} of ${qs.length} · score ${score}</span><h3>${esc(q[0])}</h3><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-a="${i}">${esc(o)}</button>`).join("")}</div><div id="why"></div></div>`}
+function answer(i){if(answered)return;answered=true;const q=qs[qi],ok=i===q[2];if(ok){score++;addXP(10);badge("first")}
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+ $("#why").innerHTML=`<div class="why"><b class="${ok?"ok":"no"}">${ok?"Correct.":"Not quite."}</b> ${esc(q[3])}</div><div class="row"><button class="btn fill" data-q="next">${qi+1<qs.length?"Next question":"See score"}</button></div>`}
+
+/* ---------- lightning round ---------- */
+function lrPool(){const all=[...QZ,...Object.values(TQUIZ).flat()].map(q=>({q:q[0],o:q[1].map((t,i)=>({t,ok:i===q[2]}))}));
+ const ts=GL.map(g=>({q:"Which term? "+g[2],o:[{t:g[0],ok:true},...shuf(GL.filter(x=>x!==g)).slice(0,3).map(x=>({t:x[0],ok:false}))]}));
+ return shuf([...all,...ts]).map(x=>({...x,o:shuf(x.o)}))}
+let lr=null;
+function lightning(){plainPage("lightning");if(lr){clearInterval(lr.tick);lr=null}
+ main.innerHTML=`<div class="hud"><div><b id="lrTime">60</b><span>seconds</span></div><div><b id="lrScore">0</b><span>points</span></div><div class="combo"><b id="lrCombo">×1</b><span>combo</span></div><div><b>${ST.lrBest}</b><span>best score</span></div></div>
+ <div class="qz" id="lrBody"><div class="done"><h3 class="serif" style="font-size:30px">60 seconds. As many as you can.</h3><p>Questions from every topic, plus “which term is this?” Each right answer in a row raises your combo up to ×5. A wrong answer resets it.</p><button class="btn c" data-lr="go">Start the round</button></div></div>`}
+function lrStart(){lr={pool:lrPool(),i:0,score:0,combo:1,left:60,right:0,lock:false};lrShow();lr.tick=setInterval(()=>{if(!lr)return;lr.left--;const e=$("#lrTime");if(e)e.textContent=lr.left;if(lr.left<=0)lrEnd()},1000)}
+function lrShow(){if(lr.i>=lr.pool.length)lr.pool=lr.pool.concat(lrPool());const q=lr.pool[lr.i];lr.lock=false;$("#lrBody").innerHTML=`<h3>${esc(q.q)}</h3><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-lra="${i}">${esc(o.t)}</button>`).join("")}</div>`}
+function lrAns(i,b){if(!lr||lr.lock)return;const q=lr.pool[lr.i];lr.lock=true;const ok=q.o[i].ok;
+ if(ok){lr.score+=10*lr.combo;lr.right++;lr.combo=Math.min(5,lr.combo+1);b.classList.add("right");if(lr.combo===5)badge("combo5")}
+ else{lr.combo=1;b.classList.add("wrong");document.querySelectorAll("#lrBody .opt")[q.o.findIndex(o=>o.ok)].classList.add("right");const cb=$("#lrCombo").parentNode;cb.classList.add("hot");setTimeout(()=>cb.classList.remove("hot"),300)}
+ $("#lrScore").textContent=lr.score;$("#lrCombo").textContent="×"+lr.combo;lr.i++;setTimeout(()=>{if(lr&&lr.left>0)lrShow()},ok?350:1100)}
+function lrEnd(){clearInterval(lr.tick);const s=lr.score,r=lr.right,nb=s>ST.lrBest;lr=null;if(nb)ST.lrBest=s;if(s>=150)badge("lr150");if(r)badge("first");addXP(Math.round(s/5));
+ const body=$("#lrBody");if(body)body.innerHTML=`<div class="done"><div class="big">${s}</div><p>${nb?"New best! ":""}${r} right answers. Earned ${Math.round(s/5)} XP.</p><button class="btn c" data-lr="go">Play again</button></div>`}
+
+/* ---------- sort the policy ---------- */
+const SP=ORD.flatMap(k=>[...C[k].adopted.map(a=>({k,t:a[1],y:a[0],tag:"Adopted"})),...C[k].not.map(t=>({k,t,tag:"Not adopted"}))]);
+let so=null;
+function sorter(){plainPage("sort");so=null;
+ main.innerHTML=`<div class="hud"><div><b id="soN">0/10</b><span>round</span></div><div><b id="soOk">0</b><span>correct</span></div><div class="combo"><b id="soSt">0</b><span>streak</span></div><div><b>${ST.soBest}</b><span>best of 10</span></div></div>
+ <div class="qz" id="soBody"><div class="done"><h3 class="serif" style="font-size:30px">Which crisis did this policy belong to?</h3><p>You get a real policy, adopted or not, from one of the four cases. Tap the case it belongs to. Ten rounds.</p><button class="btn c" data-so="go">Start sorting</button></div></div>`}
+function soShow(){const it=so.items[so.n];so.lock=false;$("#soN").textContent=(so.n+1)+"/10";$("#soOk").textContent=so.ok;$("#soSt").textContent=so.streak;
+ $("#soBody").innerHTML=`<span class="pill">${it.tag}</span><div class="sortcard" id="soCard"></div><div class="buckets">${ORD.map(k=>`<button class="bucket" style="--bc:${TP(k).c}" data-sb="${k}">${lab[k]}</button>`).join("")}</div><div id="soFb"></div>`;$("#soCard").textContent=it.t}
+function soAns(b){if(!so||so.lock)return;const it=so.items[so.n];so.lock=true;const ok=b.dataset.sb===it.k;
+ if(ok){so.ok++;so.streak++;b.classList.add("right");addXP(8);if(so.streak>=5)badge("sort5")}else{so.streak=0;b.classList.add("wrong");document.querySelector(`[data-sb="${it.k}"]`).classList.add("right")}
+ $("#soOk").textContent=so.ok;$("#soSt").textContent=so.streak;
+ $("#soFb").innerHTML=`<div class="why"><b class="${ok?"ok":"no"}">${ok?"Correct.":"It’s "+lab[it.k]+"."}</b> ${it.y?"Date: "+esc(it.y)+".":""}</div><div class="row"><button class="btn fill" data-so="next">${so.n<9?"Next policy":"See result"}</button></div>`}
+function soEnd(){const r=so.ok;if(r>ST.soBest){ST.soBest=r;saveST()}if(r===10)badge("sort10");so=null;
+ $("#soBody").innerHTML=`<div class="done"><div class="big">${r}/10</div><p>${r===10?"Perfect. You know your crises.":r>=7?"Solid. Play again to lock it in.":"Review the exam outlines, then try again."}</p><button class="btn c" data-so="go">Play again</button></div>`}
+
+/* ---------- exam simulator ---------- */
+const REQ=["Origin of the crisis","Responses adopted (with dates and sizes)","Policies NOT adopted, and why","Arguments and counter-arguments","Ideologies, goals and philosophies","Short-term effects","Long-term effects","Every chart and quotation referenced and interpreted"];
+let ex=LS.get("pe-exam",null),left=3600,tick=null;
+function exam(){plainPage("exam");
+ main.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin-top:0"><div><div class="timer" id="exClock"></div><div class="meta">Practice timer. Set it to match your exam.</div></div>
+ <div class="row" style="margin:0"><label for="exMin">Minutes</label><input id="exMin" type="number" min="5" max="240" value="${Math.max(5,Math.round(left/60))}" style="width:90px;font:inherit;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px"><button class="btn c" data-ex="draw">Draw two questions</button><button class="btn" data-ex="run" id="exRun">${tick?"Pause":"Start"}</button></div></div>
+ <div class="exq" id="exQs"></div>`;clock();renderEx()}
+function renderEx(){const box=$("#exQs");if(!box)return;if(!ex){box.innerHTML=`<p class="lede" style="grid-column:1/-1">Press Draw to get two random questions, like the real exam. Outline your answer and tick each requirement as you cover it. Your outline saves in this browser.</p>`;return}
+ box.innerHTML=ex.q.map((k,n)=>`<div style="border-top:5px solid ${TP(k).c}"><h3 style="margin:0 0 10px">Q${n+1}: How did the ${lab[k].replace(" "," handle ")}?</h3>${REQ.map((r,j)=>`<label class="ck"><input type="checkbox" data-n="${n}" data-j="${j}" ${ex.c[n][j]?"checked":""}> ${r}</label>`).join("")}<textarea data-exn="${n}" style="min-height:200px;margin-top:8px" placeholder="Outline your answer here">${esc(ex.t[n]||"")}</textarea></div>`).join("")}
+function clock(){const e=$("#exClock");if(e)e.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0")}
+function stopT(){clearInterval(tick);tick=null}
+
+/* ---------- compare, notebook, badges ---------- */
+function compare(){plainPage("compare");const h=["Theme","US 2008","EU 2008","US 2020","EU 2020"];
+ main.innerHTML=`<p class="lede">Read across a row to compare the four cases on one theme. These contrasts make strong topic sentences.</p><div class="cmp"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${CMP.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <div class="tips"><div><b>US vs. EU, 2008</b><br><strong>The US rescued fast and stimulated; the EU imposed austerity and double-dipped.</strong> The difference: a central bank and federal budget vs. neither.</div><div><b>EU 2008 vs. EU 2020</b><br><strong>Austerity and no shared debt → suspended rules, PEPP and joint borrowing (NGEU).</strong></div><div><b>US vs. EU, 2020</b><br><strong>Layoffs + checks (US) vs. short-time work (EU): 14.7% vs. 8.6% unemployment.</strong> Varieties of Capitalism.</div><div><b>US 2008 vs. US 2020</b><br><strong>Too small → go big.</strong> The cost of 2020 was inflation; the cost of 2008 was a slow, unequal recovery.</div></div>`}
+function notebook(){plainPage("notebook");
+ main.innerHTML=`<p class="lede">All your notes in one place. Everything saves as you type. Add points from any lesson or summary with “+ Note.”</p><div class="row" style="justify-content:flex-start"><button class="btn fill" data-copy="all">Copy all notes</button></div><div class="nbk">
+ ${[["general","General notes and lecture points","#16171b"],["quotes","Quotations to use on the exam","#16171b"],...TOPICS.map(t=>[NK(t.id),t.full,t.c])].map(([k,n,c])=>`<h3 style="color:${c}">${n}<span class="saved" data-for="${k}"></span></h3><textarea data-key="${k}" style="min-height:160px;--c:${c}" placeholder="No notes yet.">${nt(k)}</textarea>`).join("")}
+ <h3>Chart notes</h3>${CH.map((h,i)=>`<label class="pill" for="nc${i}">${h.t} <span class="saved" data-for="chart-${i}"></span></label><textarea id="nc${i}" data-key="chart-${i}" style="min-height:90px;margin-bottom:12px">${nt("chart-"+i)}</textarea>`).join("")}</div>`}
+function badges(){plainPage("badges");const i=lvl(ST.xp);
+ main.innerHTML=`<p class="lede">You're level <b>${i+1}: ${LV[i][1]}</b> with <b>${ST.xp} XP</b>. ${ST.badges.length} of ${BD.length} badges unlocked; each is worth 25 XP.</p><div class="badges">${BD.map(b=>`<div class="bdg ${ST.badges.includes(b[0])?"got":""}"><div class="m">${b[1][0]}</div><b>${b[1]}</b><div class="meta" style="text-align:left">${b[2]}</div></div>`).join("")}</div>
+ <h3 style="margin-top:28px">Levels</h3><ol class="story">${LV.map((l,j)=>`<li style="--nc:${j<=i?"var(--ink)":"var(--line)"};grid-template-columns:auto minmax(0,1fr)"><b>${j+1}. ${l[1]}</b><p class="meta" style="text-align:left;margin:0">${l[0]} XP</p></li>`).join("")}</ol>`}
+
+/* ---------- routing and events ---------- */
+function route(){stopTalk();if(lr&&location.hash.slice(1)!=="lightning"){clearInterval(lr.tick);lr=null}
+ const h=location.hash.slice(1);
+ if(h==="lightning")lightning();else if(h==="sort")sorter();else if(h==="exam")exam();else if(h==="compare")compare();else if(h==="notebook")notebook();else if(h==="badges")badges();
+ else if(TP(h)){if(cur!==h){tab="lesson";const rd=ms(h).read;pi=Math.max(0,LESSONS[h].findIndex((x,j)=>!rd.includes(j)));ci=0;flip=false;startQuiz(topicQuiz(h))}lesson(h)}
+ else home();
+ drawTimeline()}
+const toTop=()=>{const m=document.querySelector(".tabs")||document.querySelector(".modes");if(m)window.scrollTo({top:m.getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"})};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.sayGo){if(!spk.on)talk(0);else if(spk.paused){try{speechSynthesis.resume()}catch(x){}spk.paused=false}else{try{speechSynthesis.pause()}catch(x){}spk.paused=true}updSpk();return}
+ if(d.sayStop){stopTalk();return}
+ if(d.go){if(location.hash==="#"+d.go)route();else location.hash=d.go;window.scrollTo({top:document.querySelector(".modes").getBoundingClientRect().top+window.scrollY-8,behavior:"smooth"});return}
+ if(d.m){const nh=d.m==="home"?"":d.m;if(location.hash.slice(1)===nh)route();else location.hash=nh;return}
+ if(d.tab){tab=d.tab;flip=false;if(tab==="quiz"&&qi>=qs.length)startQuiz(topicQuiz(cur));lesson(cur);return}
+ if(b.id==="fc"){flip=!flip;lesson(cur);return}
+ if(d.card){const s=ms(cur),N=CARDS[cur].length,j=ci%N;if(d.card==="got"&&!s.known.includes(j)){s.known.push(j);addXP(3);if(Object.values(ST.m).reduce((a,x)=>a+x.known.length,0)>=20)badge("cards")}
+  if(d.card==="reset")s.known=[];else ci++;flip=false;saveST();lesson(cur);drawTimeline();return}
+ if(d.a!==undefined){answer(+d.a);return}
+ if(d.q){if(d.q==="next"){qi++;answered=false}else startQuiz(topicQuiz(cur));lesson(cur);drawTimeline();return}
+ if(d.part!==undefined){pi=+d.part;lesson(cur);toTop();return}
+ if(d.next){const s=ms(cur),L=LESSONS[cur];if(!s.read.includes(pi)){s.read.push(pi);addXP(10)}if(s.read.length>=L.length)badge("lesson");
+  if(TOPICS.every(t=>ms(t.id).read.length>=LESSONS[t.id].length))badge("allless");saveST();
+  if(pi+1<L.length)pi++;else{tab="learn";toast("Lesson finished! Now copy the highlighted summary points",1)}lesson(cur);drawTimeline();toTop();return}
+ if(d.pnote){const P=LESSONS[cur][pi],k=P.p.flatMap(bolds);addNote(NK(cur),P.h.toUpperCase()+"\n"+k.map(x=>"• "+x).join("\n"));b.textContent="✓ Added";toast(k.length+" key sentences added to your notes");return}
+ if(d.note!==undefined){const i=SUMS[cur][+d.note];addNote(NK(cur),"• "+i[0]+": "+(bolds(i[1]).join(" ")||plain(i[1]).replace(/<[^>]+>/g,"")));b.textContent="✓ Noted";toast("Added to your "+TP(cur).name+" notes");return}
+ if(d.addall){SUMS[cur].forEach(i=>addNote(NK(cur),"• "+i[0]+": "+(bolds(i[1]).join(" ")||plain(i[1]).replace(/<[^>]+>/g,""))));document.querySelectorAll(".nb").forEach(x=>x.textContent="✓ Noted");toast("Added "+SUMS[cur].length+" key points to your notes");return}
+ if(d.copy){const txt=d.copy==="all"?ALLK().filter(k=>((NOTES[k]||{}).t||"").trim()).map(k=>noteLabel(k).toUpperCase()+"\n"+NOTES[k].t).join("\n\n"):((NOTES[d.copy]||{}).t||"");
+  try{navigator.clipboard.writeText(txt||"(no notes yet)").then(()=>toast("Copied"),()=>toast("Copy blocked: select the text and copy it"))}catch(err){toast("Copy blocked: select the text and copy it")}return}
+ if(d.lr==="go"){lrStart();return}if(d.lra!==undefined){lrAns(+d.lra,b);return}
+ if(d.so==="go"){so={items:shuf(SP).slice(0,10),n:0,ok:0,streak:0,lock:false};soShow();return}
+ if(d.so==="next"){so.n++;if(so.n<10)soShow();else soEnd();return}
+ if(d.sb){soAns(b);return}
+ if(d.ex==="draw"){const p=shuf(ORD).slice(0,2).sort((a,c)=>ORD.indexOf(a)-ORD.indexOf(c));ex={q:p,c:[[],[]],t:["",""]};LS.put("pe-exam",ex);stopT();left=Math.max(5,+$("#exMin").value||60)*60;clock();$("#exRun").textContent="Start";renderEx();return}
+ if(d.ex==="run"){if(tick){stopT();b.textContent="Resume";return}b.textContent="Pause";tick=setInterval(()=>{left--;clock();if(left<=0){stopT();const e=$("#exClock");if(e)e.textContent="Time";const r=$("#exRun");if(r)r.textContent="Start";left=0}},1000);return}
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.matches("#exQs input[type=checkbox]")&&ex){ex.c[t.dataset.n][t.dataset.j]=t.checked;LS.put("pe-exam",ex);if(t.checked)addXP(2);if([0,1].every(n=>REQ.every((_,j)=>ex.c[n][j])))badge("exam")}
+ if(t.id==="exMin"&&!tick){left=Math.max(5,+t.value||60)*60;clock()}
+ if(t.id==="sp-rate"){rate=+t.value;try{localStorage.setItem("ptc-rate",rate)}catch(x){}if(spk.on)talk(spk.i)}
+ if(t.id==="sp-voice"){vname=t.value;try{localStorage.setItem("ptc-voice",vname)}catch(x){}if(spk.on)talk(spk.i)}});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.exn!==undefined&&ex){ex.t[t.dataset.exn]=t.value;LS.put("pe-exam",ex)}});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(cur&&tab==="cards"){if(e.key===" "){e.preventDefault();flip=!flip;lesson(cur)}if(e.key==="ArrowRight"){ci++;flip=false;lesson(cur)}if(e.key==="ArrowLeft"){ci=Math.max(0,ci-1);flip=false;lesson(cur)}}});
+
+/* ---------- read aloud ---------- */
+const TTS=typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined";
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let rate=1,vname="";try{rate=+localStorage.getItem("ptc-rate")||1;vname=localStorage.getItem("ptc-voice")||""}catch(e){}
+const spk={on:false,paused:false,items:[],i:0};
+const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){return[]}};
+function pickVoice(){const vs=voices();return vs.find(v=>v.name===vname)||vs.find(v=>/natural|neural|google us english|samantha|aria|jenny/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null}
+function voiceOpts(){const vs=voices(),c=pickVoice();return vs.length?vs.map(v=>`<option${c&&v.name===c.name?" selected":""}>${esc(v.name)}</option>`).join(""):"<option>Default</option>"}
+function spkBar(){if(!TTS)return "";return `<div class="spk" role="group" aria-label="Read aloud"><button class="btn" data-say-go="1">${ICON}<span id="sp-lab">Listen to this page</span></button><button class="btn" data-say-stop="1" id="sp-stop" disabled>Stop</button><label>Speed <select id="sp-rate">${[0.8,0.9,1,1.15,1.3,1.5].map(r=>`<option value="${r}"${r===rate?" selected":""}>${r}×</option>`).join("")}</select></label><label>Voice <select id="sp-voice">${voiceOpts()}</select></label></div>`}
+function updSpk(){const l=$("#sp-lab"),s2=$("#sp-stop");if(l)l.textContent=!spk.on?"Listen to this page":spk.paused?"Resume":"Pause";if(s2)s2.disabled=!spk.on}
+function clearHi(){document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"))}
+function stopTalk(){if(!TTS)return;spk.on=false;spk.paused=false;try{speechSynthesis.cancel()}catch(e){}clearHi();updSpk()}
+function sayText(el){const c=el.cloneNode(true);c.querySelectorAll("button").forEach(b=>b.remove());c.querySelectorAll(":scope > b").forEach(b=>b.append(". "));return c.textContent.replace(/\s+/g," ").trim()}
+function talk(from){if(!TTS)return;try{speechSynthesis.cancel()}catch(e){}clearHi();
+ if(!from){spk.items=[];document.querySelectorAll("[data-say]").forEach(el=>{const t=sayText(el);(t.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[t]).forEach(x=>{if(x.trim())spk.items.push([el,x.trim()])})})}
+ const it=spk.items.slice(from||0);if(!it.length){toast("Nothing to read here");return}
+ spk.on=true;spk.paused=false;const v=pickVoice();
+ try{it.forEach(([el,x],k)=>{const u=new SpeechSynthesisUtterance(x);u.rate=rate;u.lang=(v&&v.lang)||"en-US";if(v)u.voice=v;
+  u.onstart=()=>{spk.i=(from||0)+k;clearHi();el.classList.add("speaking")};
+  if(k===it.length-1)u.onend=()=>{if(spk.on&&spk.i===(from||0)+k){spk.on=false;clearHi();updSpk()}};speechSynthesis.speak(u)})}catch(e){spk.on=false;toast("Your browser blocked read-aloud")}
+ updSpk()}
+if(TTS){try{speechSynthesis.addEventListener("voiceschanged",()=>{const s2=$("#sp-voice");if(s2)s2.innerHTML=voiceOpts()})}catch(e){}}
+
+window.addEventListener("hashchange",route);
+drawXP();route();
+}
+</script>
+</body>
+</html>
